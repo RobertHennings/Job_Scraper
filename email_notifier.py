@@ -91,6 +91,7 @@ class EmailNotifier:
         retry_count: int = 3,
         retry_delay: int = 5,
         show_adresses: bool = False,
+        verify_address: bool = False,
     ) -> None:
         """Send a plain-text email notification.
 
@@ -102,10 +103,12 @@ class EmailNotifier:
             retry_count (int, optional): The number of times to retry sending the email in case of failure. Defaults to 3.
             retry_delay (int, optional): The delay in seconds between retries. Defaults to 5
             show_adresses (bool, optional): Whether to show the email addresses in the log. Defaults to False.
+            verify_address (bool, optional): Whether to verify the email address. Defaults to False.
         """
-        self._validate_email_address(
-            address=recipient_email, field_name="recipient_email"
-        )
+        if verify_address:
+            self._validate_email_address(
+                address=recipient_email, field_name="recipient_email"
+            )
 
         message = MIMEMultipart("mixed")
         message["From"] = self.sender_email

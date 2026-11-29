@@ -794,7 +794,6 @@ class LinkedInJobScraper:
             "company",
             "location",
             "date_posted",
-            "link",
         ],
         timeout: int = TINYURL_TIMEOUT,
     ) -> pd.DataFrame:
