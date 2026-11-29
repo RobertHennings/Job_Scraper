@@ -75,10 +75,10 @@ TINYURL_TIMEOUT = 100  # seconds
 # Get .env file path
 env_file_path = os.path.join(os.path.dirname(__file__), ".env")
 # Load environment variables from .env file
-# if os.path.exists(env_file_path):
-#     from dotenv import load_dotenv
+if os.path.exists(env_file_path):
+    from dotenv import load_dotenv
 
-#     load_dotenv(env_file_path)
+    load_dotenv(env_file_path)
 
 
 class LinkedInJobScraper:
@@ -654,126 +654,126 @@ class LinkedInJobScraper:
         jobs_table = jobs_df.to_html(index=False)
 
         html_content = f"""<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Job Opportunities - {today}</title>
-    <style>
-        body {{ font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 20px; color: #222; }}
-        .controls {{ display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; background: #f4f5f7; padding: 15px; border-radius: 8px; }}
-        .control-group {{ display: flex; flex-direction: column; min-width: 180px; }}
-        label {{ font-size: 12px; font-weight: bold; margin-bottom: 4px; }}
-        input, select {{ padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }}
-        table {{ border-collapse: collapse; width: 100%; font-size: 14px; }}
-        th, td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-        th {{ background-color: #eee; cursor: pointer; }}
-        tr:nth-child(even) {{ background-color: #fafafa; }}
-        .count {{ font-weight: bold; margin-bottom: 10px; }}
-    </style>
-</head>
-<body>
-    <h1>Job Opportunities ({today})</h1>
-    <p><strong>Search terms:</strong> {", ".join(search_terms)} | <strong>Locations:</strong> {", ".join(locations)}</p>
+        <html>
+        <head>
+            <meta charset="utf-8">
+            <title>Job Opportunities - {today}</title>
+            <style>
+                body {{ font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 20px; color: #222; }}
+                .controls {{ display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; background: #f4f5f7; padding: 15px; border-radius: 8px; }}
+                .control-group {{ display: flex; flex-direction: column; min-width: 180px; }}
+                label {{ font-size: 12px; font-weight: bold; margin-bottom: 4px; }}
+                input, select {{ padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }}
+                table {{ border-collapse: collapse; width: 100%; font-size: 14px; }}
+                th, td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
+                th {{ background-color: #eee; cursor: pointer; }}
+                tr:nth-child(even) {{ background-color: #fafafa; }}
+                .count {{ font-weight: bold; margin-bottom: 10px; }}
+            </style>
+        </head>
+        <body>
+            <h1>Job Opportunities ({today})</h1>
+            <p><strong>Search terms:</strong> {", ".join(search_terms)} | <strong>Locations:</strong> {", ".join(locations)}</p>
 
-    <div class="controls">
-        <div class="control-group">
-            <label for="globalSearch">Keyword Search</label>
-            <input type="text" id="globalSearch" placeholder="Type to filter...">
-        </div>
-        <div id="dropdownContainer" style="display: flex; flex-wrap: wrap; gap: 15px;"></div>
-    </div>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="globalSearch">Keyword Search</label>
+                    <input type="text" id="globalSearch" placeholder="Type to filter...">
+                </div>
+                <div id="dropdownContainer" style="display: flex; flex-wrap: wrap; gap: 15px;"></div>
+            </div>
 
-    <div class="count" id="rowCount">JavaScript not active (open in Safari)</div>
+            <div class="count" id="rowCount">JavaScript not active (open in Safari)</div>
 
-    {jobs_table}
+            {jobs_table}
 
-    <script>
-        (function() {{
-            const table = document.querySelector("table.dataframe");
-            if (!table) return;
+            <script>
+                (function() {{
+                    const table = document.querySelector("table.dataframe");
+                    if (!table) return;
 
-            const allRows = Array.from(table.querySelectorAll("tr"));
-            if (allRows.length < 2) return;
+                    const allRows = Array.from(table.querySelectorAll("tr"));
+                    if (allRows.length < 2) return;
 
-            const headers = Array.from(allRows[0].querySelectorAll("th, td"));
-            const dataRows = allRows.slice(1);
-            const dropdownContainer = document.getElementById("dropdownContainer");
-            const globalSearch = document.getElementById("globalSearch");
-            const rowCount = document.getElementById("rowCount");
+                    const headers = Array.from(allRows[0].querySelectorAll("th, td"));
+                    const dataRows = allRows.slice(1);
+                    const dropdownContainer = document.getElementById("dropdownContainer");
+                    const globalSearch = document.getElementById("globalSearch");
+                    const rowCount = document.getElementById("rowCount");
 
-            console.log("Detected columns:", headers.map(h => h.textContent.trim()));
+                    console.log("Detected columns:", headers.map(h => h.textContent.trim()));
 
-            const targetCols = ["search term", "search location", "company name"];
-            const activeFilters = {{}};
+                    const targetCols = ["search term", "search location", "company name"];
+                    const activeFilters = {{}};
 
-            headers.forEach((th, colIndex) => {{
-                const colName = th.textContent.trim();
-                if (targetCols.includes(colName.toLowerCase())) {{
-                    const values = new Set();
-                    dataRows.forEach(row => {{
-                        const cellText = row.cells[colIndex]?.textContent.trim();
-                        if (cellText) values.add(cellText);
-                    }});
+                    headers.forEach((th, colIndex) => {{
+                        const colName = th.textContent.trim();
+                        if (targetCols.includes(colName.toLowerCase())) {{
+                            const values = new Set();
+                            dataRows.forEach(row => {{
+                                const cellText = row.cells[colIndex]?.textContent.trim();
+                                if (cellText) values.add(cellText);
+                            }});
 
-                    const group = document.createElement("div");
-                    group.className = "control-group";
+                            const group = document.createElement("div");
+                            group.className = "control-group";
 
-                    const label = document.createElement("label");
-                    label.textContent = colName;
+                            const label = document.createElement("label");
+                            label.textContent = colName;
 
-                    const select = document.createElement("select");
-                    select.innerHTML = `<option value="">All (${{values.size}})</option>`;
-                    Array.from(values).sort().forEach(val => {{
-                        const opt = document.createElement("option");
-                        opt.value = val;
-                        opt.textContent = val;
-                        select.appendChild(opt);
-                    }});
+                            const select = document.createElement("select");
+                            select.innerHTML = `<option value="">All (${{values.size}})</option>`;
+                            Array.from(values).sort().forEach(val => {{
+                                const opt = document.createElement("option");
+                                opt.value = val;
+                                opt.textContent = val;
+                                select.appendChild(opt);
+                            }});
 
-                    select.addEventListener("change", () => {{
-                        activeFilters[colIndex] = select.value;
-                        filterTable();
-                    }});
+                            select.addEventListener("change", () => {{
+                                activeFilters[colIndex] = select.value;
+                                filterTable();
+                            }});
 
-                    group.appendChild(label);
-                    group.appendChild(select);
-                    dropdownContainer.appendChild(group);
-                }}
-            }});
-
-            function filterTable() {{
-                const query = globalSearch.value.toLowerCase();
-                let visibleCount = 0;
-
-                dataRows.forEach(row => {{
-                    let matchesDropdowns = true;
-                    for (const [colIdx, filterVal] of Object.entries(activeFilters)) {{
-                        if (filterVal && row.cells[colIdx]?.textContent.trim() !== filterVal) {{
-                            matchesDropdowns = false;
-                            break;
+                            group.appendChild(label);
+                            group.appendChild(select);
+                            dropdownContainer.appendChild(group);
                         }}
+                    }});
+
+                    function filterTable() {{
+                        const query = globalSearch.value.toLowerCase();
+                        let visibleCount = 0;
+
+                        dataRows.forEach(row => {{
+                            let matchesDropdowns = true;
+                            for (const [colIdx, filterVal] of Object.entries(activeFilters)) {{
+                                if (filterVal && row.cells[colIdx]?.textContent.trim() !== filterVal) {{
+                                    matchesDropdowns = false;
+                                    break;
+                                }}
+                            }}
+
+                            const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
+
+                            if (matchesDropdowns && matchesSearch) {{
+                                row.style.display = "";
+                                visibleCount++;
+                            }} else {{
+                                row.style.display = "none";
+                            }}
+                        }});
+
+                        rowCount.textContent = `Showing ${{visibleCount}} of ${{dataRows.length}} jobs`;
                     }}
 
-                    const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
-
-                    if (matchesDropdowns && matchesSearch) {{
-                        row.style.display = "";
-                        visibleCount++;
-                    }} else {{
-                        row.style.display = "none";
-                    }}
-                }});
-
-                rowCount.textContent = `Showing ${{visibleCount}} of ${{dataRows.length}} jobs`;
-            }}
-
-            globalSearch.addEventListener("input", filterTable);
-            filterTable();
-        }})();
-    </script>
-</body>
-</html>
-"""
+                    globalSearch.addEventListener("input", filterTable);
+                    filterTable();
+                }})();
+            </script>
+        </body>
+        </html>
+        """
 
         with open(full_file_path, "w", encoding="utf-8") as f:
             f.write(html_content)
@@ -866,11 +866,89 @@ class LinkedInJobScraper:
         self.driver.quit()
 
 
-# Usage
-if __name__ == "__main__":
+def job_search_profile(
+    search_terms: List[str],
+    locations: List[str],
+    companies: List[str] = [],
+    save_to_excel: bool = True,
+    save_to_html: bool = True,
+    send_email: bool = True,
+    sender_email: str = "",
+    sender_password: str = "",
+    recipient_email: str = "",
+) -> None:
     # 1) Set up the scraper instance
     scraper = LinkedInJobScraper()
-    # 2) Define the search terms
+    # 2) Scrape the jobs
+    scraper.scrape_jobs(search_terms=search_terms, locations=locations)
+    # 3) Get the jobs DataFrame
+    jobs_df = scraper.get_jobs_df()
+    # 4) Save the jobs DataFrame to Excel, current german local time
+    attachments = []
+    today = dt.datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%d %H:%M")
+    filename = rf"linkedin_jobs_{today.replace(':', '-')}.xlsx"
+    if save_to_excel:
+        excel_file_path = scraper._save(
+            file_path=r"Job_Scraper",
+            filename=filename,
+        )
+        attachments.append(excel_file_path)
+    # 5) Save the jobs DataFrame to an interactive HTML file
+    if save_to_html:
+        filename_html = rf"linkedin_jobs_{today.replace(':', '-')}.html"
+        html_file_path = scraper._save_html(
+            file_path=r"Job_Scraper_HTML",
+            filename=filename_html,
+        )
+        attachments.append(html_file_path)
+    # 6) Close the scraper
+    scraper.close()
+    # 7) Send the email if there are jobs found
+    if send_email and not jobs_df.empty:
+        notifier = EmailNotifier(
+            smtp_server="smtp.gmail.com",
+            smtp_port=587,
+            sender_email=sender_email,
+            sender_password=sender_password,
+        )
+
+        # 8) Transform the pandas Dataframe to html table to be properly displayed in the email body
+        jobs_table = jobs_df.to_html(index=False)
+        email_body = f"""
+        <html>
+        <body>
+            <h1> Found {len(jobs_df)} Job Opportunities for {today}</h1>
+            <p>Search terms: {", ".join(search_terms)}</p>
+            <p>Locations: {", ".join(locations)}</p>
+            <p>Here are the available job opportunities:</p>
+            {jobs_table}
+        </body>
+        </html>
+        """
+
+        # 9) Save the jobs DataFrame to an interactive HTML file
+        filename_html = rf"linkedin_jobs_{today.replace(':', '-')}.html"
+        html_file_path = scraper._save_html(
+            file_path=r"Job_Scraper_HTML",
+            filename=filename_html,
+            today=today,
+            search_terms=search_terms,
+            locations=locations,
+        )
+
+        # 10) Send the email
+        notifier.send_email(
+            recipient_email=recipient_email,
+            subject=f"LinkedIn Job Listings for day: {today}",
+            body=email_body,
+            attachments=attachments,
+        )
+
+
+# Usage
+if __name__ == "__main__":
+    # Profile 1)
+    # 1) Define the search terms
     search_terms = [
         "Graduate Trading",
         "Junior Trading",
@@ -879,69 +957,48 @@ if __name__ == "__main__":
         "Trading Analysis",
         "Power Trading",
     ]
-    # 3) Define the locations
+    # 2) Define the locations
     locations = ["Germany", "London"]
-    # 4) Scrape the jobs
-    scraper.scrape_jobs(search_terms=search_terms, locations=locations)
-    # 5) Get the jobs DataFrame
-    jobs_df = scraper.get_jobs_df()
-    # 6) Save the jobs DataFrame to Excel, current german local time
-    today = dt.datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%d %H:%M")
-    filename = rf"linkedin_jobs_{today.replace(':', '-')}.xlsx"
-    excel_file_path = scraper._save(
-        file_path=r"Job_Scraper",
-        filename=filename,
-    )
-    # 7) Close the scraper
-    scraper.close()
-
-    if jobs_df.empty:
-        job_scraper_log.warning("No jobs scraped today. Skipping CSV save and email.")
-        sys.exit(0)
-    # 8) Set up the email notifier instance
+    # 3) Email Notification Settings
     sender_email = os.environ.get("SENDER_EMAIL", "").strip()
     sender_password = os.environ.get("SENDER_PASSWORD", "").strip()
     recipient_email = os.environ.get("RECIPIENT_EMAIL", "").strip()
 
-    notifier = EmailNotifier(
-        # smtp_server="smtp.web.de",
-        smtp_server="smtp.gmail.com",
-        smtp_port=587,
-        sender_email=sender_email,
-        sender_password=sender_password,
-    )
-
-    # 9) Transform the pandas Dataframe to html table to be properly displayed in the email body
-    jobs_table = jobs_df.to_html(index=False)
-    email_body = f"""
-    <html>
-    <body>
-        <h1> Found {len(jobs_df)} Job Opportunities for {today}</h1>
-        <p>Search terms: {", ".join(search_terms)}</p>
-        <p>Locations: {", ".join(locations)}</p>
-        <p>Here are the available job opportunities:</p>
-        {jobs_table}
-    </body>
-    </html>
-    """
-
-    # 9.5) Save the jobs DataFrame to an interactive HTML file
-    filename_html = rf"linkedin_jobs_{today.replace(':', '-')}.html"
-    html_file_path = scraper._save_html(
-        file_path=r"Job_Scraper_HTML",
-        filename=filename_html,
-        today=today,
+    job_search_profile(
         search_terms=search_terms,
         locations=locations,
-    )
-
-    # 10) Send the email
-    notifier.send_email(
+        save_to_excel=True,
+        save_to_html=True,
+        send_email=True,
+        sender_email=sender_email,
+        sender_password=sender_password,
         recipient_email=recipient_email,
-        subject=f"LinkedIn Job Listings for day: {today}",
-        body=email_body,
-        attachments=[
-            excel_file_path,
-            html_file_path,
-        ],
+    )
+    # ###########################################################
+    # Profile 2)
+    # 1) Define the search terms
+    search_terms = [
+        "Trading",
+        "Energy Trading",
+        "Trading Analyst",
+        "Trading Analysis",
+        "Power Trading",
+        "Power Market Analyst",
+    ]
+    # 2) Define the locations
+    locations = ["Germany", "London"]
+    # 3) Email Notification Settings
+    sender_email = os.environ.get("SENDER_EMAIL", "").strip()
+    sender_password = os.environ.get("SENDER_PASSWORD", "").strip()
+    recipient_email_JH = os.environ.get("RECIPIENT_EMAIL_JH", "").strip()
+
+    job_search_profile(
+        search_terms=search_terms,
+        locations=locations,
+        save_to_excel=True,
+        save_to_html=True,
+        send_email=True,
+        sender_email=sender_email,
+        sender_password=sender_password,
+        recipient_email=recipient_email_JH,
     )
