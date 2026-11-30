@@ -35,6 +35,7 @@ jobs:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          RECIPIENT_EMAIL_JH: ${{ secrets.RECIPIENT_EMAIL_JH }}
         run: python job_scraper.py
 
       - name: Commit and push updated data
