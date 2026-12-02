@@ -781,6 +781,19 @@ class LinkedInJobScraper:
         job_scraper_log.info(f"Saved {len(self.jobs)} jobs to {full_file_path}")
         return full_file_path
 
+    def _safe_shorten(self, shortener, url):
+        if (
+            pd.isna(url)
+            or not isinstance(url, str)
+            or not url.startswith(("http://", "https://"))
+        ):
+            return url
+        try:
+            return shortener.tinyurl.short(url)
+        except Exception as e:
+            job_scraper_log.warning(f"Failed to shorten URL '{url}': {e}")
+            return url
+
     def get_jobs_df(
         self,
         sort_for_newest: bool = True,
@@ -843,19 +856,18 @@ class LinkedInJobScraper:
             f"Final DataFrame shape after dropping empty columns: {jobs_df.shape}"
         )
         if shorten_links:
-            job_scraper_log.info(
-                f"Shortening job and company logo links using TinyURL."
-            )
+            job_scraper_log.info("Shortening job and company logo links using TinyURL.")
             type_tiny = pyshorteners.Shortener(timeout=timeout)
             if "link" in jobs_df.columns:
-                job_scraper_log.info(f"Shortening job links.")
+                job_scraper_log.info("Shortening job links.")
                 jobs_df["link"] = [
-                    type_tiny.tinyurl.short(li) for li in jobs_df["link"]
+                    self._safe_shorten(type_tiny, li) for li in jobs_df["link"]
                 ]
             if "company_logo_url" in jobs_df.columns:
-                job_scraper_log.info(f"Shortening company logo links.")
+                job_scraper_log.info("Shortening company logo links.")
                 jobs_df["company_logo_url"] = [
-                    type_tiny.tinyurl.short(li) for li in jobs_df["company_logo_url"]
+                    self._safe_shorten(type_tiny, li)
+                    for li in jobs_df["company_logo_url"]
                 ]
         job_scraper_log.info(f"Renaming columns based on provided mapping dictionary.")
         jobs_df = jobs_df.rename(columns=col_name_mapping_dict)
