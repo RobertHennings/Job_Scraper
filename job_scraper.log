@@ -398,3 +398,203 @@ INFO:email_notifier:Trying to attach file: Job_Scraper_HTML/linkedin_jobs_2026-1
 INFO:email_notifier:Starting TLS connection to SMTP server.
 INFO:email_notifier:Logging in to SMTP server.
 INFO:email_notifier:Email sent successfully.
+INFO:job_scraper:Scraping jobs for 'Graduate+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Graduate+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Graduate+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Graduate+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Graduate+Trading&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Graduate+Trading' in 'London'
+INFO:job_scraper:Scraping jobs for 'Junior+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Junior+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Junior+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Junior+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Junior+Trading&location=London
+ERROR:job_scraper:Error scraping: Message: 
+
+INFO:job_scraper:Scraping jobs for 'Energy+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Energy+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Energy+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Energy+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Energy+Trading&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 61 job cards for 'Energy+Trading' in 'London'
+INFO:job_scraper:Scraping jobs for 'Trading+Analyst' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analyst&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analyst' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Trading+Analyst' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analyst&location=London
+ERROR:job_scraper:Error scraping: Message: 
+
+INFO:job_scraper:Scraping jobs for 'Trading+Analysis' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analysis&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analysis' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Trading+Analysis' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analysis&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analysis' in 'London'
+INFO:job_scraper:Scraping jobs for 'Power+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Power+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Power+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Trading&location=London
+ERROR:job_scraper:Error scraping: Message: 
+
+INFO:job_scraper:Scraping complete. Total jobs found: 541
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted
+INFO:job_scraper:Found 189 duplicate job listings.
+INFO:job_scraper:Dropping 189 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (352, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (352, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saving file: linkedin_jobs_2026-12-02 12-14.xlsx under file path: Job_Scraper
+Full file path: Job_Scraper/linkedin_jobs_2026-12-02 12-14.xlsx
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (540, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (540, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 541 jobs to Job_Scraper/linkedin_jobs_2026-12-02 12-14.xlsx
+INFO:job_scraper:Saving HTML file: linkedin_jobs_2026-12-02 12-14.html under file path: Job_Scraper_HTML
+Full file path: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-14.html
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (540, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (540, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 541 jobs to Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-14.html
+INFO:email_notifier:Validated email address for sender_email: robhenn60@gmail.com
+INFO:job_scraper:Saving HTML file: linkedin_jobs_2026-12-02 12-14.html under file path: Job_Scraper_HTML
+Full file path: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-14.html
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (540, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (540, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 541 jobs to Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-14.html
+INFO:email_notifier:Trying to attach file: Job_Scraper/linkedin_jobs_2026-12-02 12-14.xlsx
+INFO:email_notifier:Trying to attach file: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-14.html
+INFO:email_notifier:Starting TLS connection to SMTP server.
+INFO:email_notifier:Logging in to SMTP server.
+INFO:email_notifier:Email sent successfully.
+INFO:job_scraper:Scraping jobs for 'Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 52 job cards for 'Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading' in 'London'
+INFO:job_scraper:Scraping jobs for 'Energy+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Energy+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Energy+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Energy+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Energy+Trading&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Energy+Trading' in 'London'
+INFO:job_scraper:Scraping jobs for 'Trading+Analyst' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analyst&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analyst' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Trading+Analyst' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analyst&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analyst' in 'London'
+INFO:job_scraper:Scraping jobs for 'Trading+Analysis' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analysis&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Trading+Analysis' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Trading+Analysis' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Trading+Analysis&location=London
+ERROR:job_scraper:Error scraping: Message: 
+
+INFO:job_scraper:Scraping jobs for 'Power+Trading' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Trading&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Power+Trading' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Power+Trading' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Trading&location=London
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 61 job cards for 'Power+Trading' in 'London'
+INFO:job_scraper:Scraping jobs for 'Power+Market+Analyst' in 'Germany'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Market+Analyst&location=Germany
+INFO:job_scraper:Inspecting URL returned soup.
+INFO:job_scraper:Found 60 job cards for 'Power+Market+Analyst' in 'Germany'
+INFO:job_scraper:Scraping jobs for 'Power+Market+Analyst' in 'London'.
+URL: https://www.linkedin.com/jobs/search/?keywords=Power+Market+Analyst&location=London
+ERROR:job_scraper:Error scraping: Message: 
+
+INFO:job_scraper:Scraping complete. Total jobs found: 593
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted
+INFO:job_scraper:Found 242 duplicate job listings.
+INFO:job_scraper:Dropping 242 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (351, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (351, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saving file: linkedin_jobs_2026-12-02 12-18.xlsx under file path: Job_Scraper
+Full file path: Job_Scraper/linkedin_jobs_2026-12-02 12-18.xlsx
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (592, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (592, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 593 jobs to Job_Scraper/linkedin_jobs_2026-12-02 12-18.xlsx
+INFO:job_scraper:Saving HTML file: linkedin_jobs_2026-12-02 12-18.html under file path: Job_Scraper_HTML
+Full file path: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-18.html
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (592, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (592, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 593 jobs to Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-18.html
+INFO:email_notifier:Validated email address for sender_email: robhenn60@gmail.com
+INFO:job_scraper:Saving HTML file: linkedin_jobs_2026-12-02 12-18.html under file path: Job_Scraper_HTML
+Full file path: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-18.html
+INFO:job_scraper:Dropping duplicates based on columns: title, company, location, date_posted, link
+INFO:job_scraper:Found 1 duplicate job listings.
+INFO:job_scraper:Dropping 1 duplicate job listings.
+INFO:job_scraper:Sorting jobs by 'date_posted_datetime' in descending order
+INFO:job_scraper:Final DataFrame shape: (592, 17)
+INFO:job_scraper:Final DataFrame shape after dropping empty columns: (592, 8)
+INFO:job_scraper:Shortening job and company logo links using TinyURL.
+INFO:job_scraper:Shortening job links.
+INFO:job_scraper:Renaming columns based on provided mapping dictionary.
+INFO:job_scraper:Saved 593 jobs to Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-18.html
+INFO:email_notifier:Trying to attach file: Job_Scraper/linkedin_jobs_2026-12-02 12-18.xlsx
+INFO:email_notifier:Trying to attach file: Job_Scraper_HTML/linkedin_jobs_2026-12-02 12-18.html
+INFO:email_notifier:Starting TLS connection to SMTP server.
+INFO:email_notifier:Logging in to SMTP server.
+INFO:email_notifier:Email sent successfully.
