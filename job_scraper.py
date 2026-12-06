@@ -989,15 +989,16 @@ if __name__ == "__main__":
     # Profile 2)
     # 1) Define the search terms
     search_terms = [
-        "Trading",
         "Energy Trading",
         "Trading Analyst",
-        "Trading Analysis",
-        "Power Trading",
-        "Power Market Analyst",
     ]
     # 2) Define the locations
-    locations = ["Germany", "London"]
+    locations = [
+        "Germany",
+        "London",
+        "Dubai",
+        "Switzerland",
+    ]
     # 3) Email Notification Settings
     sender_email = os.environ.get("SENDER_EMAIL", "").strip()
     sender_password = os.environ.get("SENDER_PASSWORD", "").strip()
